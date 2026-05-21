@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  /* DeepL Primary — Sky Blue (SB) */
+  --color-sb-50:  #E6F0FA;
+  --color-sb-100: #C5DEF5;
+  --color-sb-200: #9DC6EE;
+  --color-sb-300: #6BA8F0;
+  --color-sb-400: #4F88E2;
+  --color-sb-500: #1A56B8;
+  --color-sb-600: #0F2B46;
+
+  /* Secondary — Aubergine Purple (AP) */
+  --color-ap-50:  #F0EBF8;
+  --color-ap-100: #E2D6F0;
+  --color-ap-200: #C7B0E1;
+  --color-ap-300: #A985D0;
+  --color-ap-400: #8B5CC0;
+  --color-ap-500: #6E3FA5;
+  --color-ap-600: #4A2872;
+
+  /* Secondary — Jade Green (JG) */
+  --color-jg-50:  #E6F8F0;
+  --color-jg-100: #C5EFDC;
+  --color-jg-200: #9CE3C1;
+  --color-jg-300: #6BD49E;
+  --color-jg-400: #3DBE7B;
+  --color-jg-500: #1F9D5C;
+  --color-jg-600: #166940;
+
+  /* Tertiary — Orange (OR) */
+  --color-or-100: #FCE3D9;
+  --color-or-200: #F9C0AC;
+  --color-or-300: #F49778;
+  --color-or-400: #EE7C5C;
+  --color-or-500: #D44C2A;
+
+  /* Tertiary — Amber Yellow (AY) */
+  --color-ay-100: #FAEFC9;
+  --color-ay-200: #F5E090;
+  --color-ay-300: #F4C942;
+  --color-ay-400: #EBA82A;
+  --color-ay-500: #D9A22A;
+
+  /* Neutrals — Quartz Gray (light) */
+  --color-qg-100: #F5F5F0;
+  --color-qg-200: #E8E7DC;
+  --color-qg-300: #D6D3C2;
+  --color-qg-400: #A8A597;
+  --color-qg-500: #6B6856;
+
+  /* Ink */
+  --color-ink: #000000;
+}
+
+:root {
+  --background: #F5F5F0;
+  --foreground: #0F2B46;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "ss01", "cv02", "cv11";
+}
+
+/* ===== Neobrutalist primitives ===== */
+
+.nb-border { border: 3px solid #000; }
+.nb-border-2 { border: 2px solid #000; }
+.nb-border-thick { border: 4px solid #000; }
+
+.nb-shadow {
+  box-shadow: 6px 6px 0 0 #000;
+}
+.nb-shadow-sm {
+  box-shadow: 4px 4px 0 0 #000;
+}
+.nb-shadow-lg {
+  box-shadow: 8px 8px 0 0 #000;
+}
+
+.nb-card {
+  border: 3px solid #000;
+  box-shadow: 6px 6px 0 0 #000;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 3px solid #000;
+  background: var(--color-jg-300);
+  color: #000;
+  font-weight: 800;
+  padding: 0.625rem 1.125rem;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 0 #000;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+}
+.nb-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 0 #000;
+  background: var(--color-jg-400);
+}
+.nb-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 #000;
+}
+.nb-btn:disabled {
+  background: var(--color-qg-200);
+  color: var(--color-qg-500);
+  box-shadow: 4px 4px 0 0 #000;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.nb-btn-secondary {
+  background: #fff;
+}
+.nb-btn-secondary:hover:not(:disabled) {
+  background: var(--color-ay-200);
+}
+
+.nb-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid #000;
+  background: #fff;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.nb-input {
+  border: 3px solid #000;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 0 #000;
+}
+.nb-input:focus-within {
+  box-shadow: 6px 6px 0 0 #000;
+  transform: translate(-1px, -1px);
+}
+
+.nb-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid #000;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nb-divider {
+  height: 4px;
+  background: #000;
+  border-radius: 2px;
+}
+
+.heading-tight { letter-spacing: -0.025em; }
+.heading-tighter { letter-spacing: -0.04em; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.stream-appear { animation: fadeIn 0.15s ease-out; }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.dot-pulse { animation: pulseDot 1s ease-in-out infinite; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #000; border-radius: 0; border: 2px solid var(--background); }
+
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border-radius: 4px;
+  background: var(--color-ap-100);
+  border: 2px solid #000;
+  color: #000;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+.citation-chip:hover {
+  background: var(--color-ap-200);
+}

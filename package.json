@@ -1,0 +1,38 @@
+{
+  "name": "lenny-knowledge-hub",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:init": "tsx --env-file=.env.local scripts/init-db.ts",
+    "ingest": "tsx --env-file=.env.local scripts/ingest.ts",
+    "ingest:dry": "tsx --env-file=.env.local scripts/ingest.ts --dry-run"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.69",
+    "@ai-sdk/react": "^3.0.163",
+    "@anthropic-ai/sdk": "^0.65.0",
+    "ai": "^6.0.161",
+    "gray-matter": "^4.0.3",
+    "next": "16.2.3",
+    "postgres": "^3.4.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "voyageai": "^0.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}
